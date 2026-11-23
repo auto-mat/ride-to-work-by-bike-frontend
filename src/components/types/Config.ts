@@ -33,7 +33,6 @@ export interface ConfigGlobal {
   shopVoucherCode: string;
   urlAppStore: string;
   urlBlog: string;
-  urlContact: string;
   urlDonate: string;
   urlDonateJanuaryChallenge: string;
   urlFacebook: string;

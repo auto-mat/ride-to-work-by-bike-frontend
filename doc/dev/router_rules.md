@@ -15,7 +15,7 @@
 - verify email (only)
 - challenge inactive (only)
 - register challenge (register-challenge, register-coordinator)
-- full app (home, routes, prizes, results, profile)
+- full app (home, routes, prizes, results, profile, contact)
 
 | Logged in | Email Verified | App Accessible | Registration Complete | Org. coordinator user | Registration Active | Org. has coordinator |       Access       |
 | :-------: | :------------: | :------------: | :-------------------: | :-------------------: | :-----------------: | :------------------: | :----------------: |

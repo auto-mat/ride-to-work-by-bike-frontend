@@ -135,13 +135,11 @@ export const useMenu = () => {
   /**
    * Get the bottom menu items
    * @param {string} urlDonate - The URL of the donate page
-   * @param {string} urlContact - The URL of the contact page
    * @param {() => void} logoutAction - Optional logout action callback
    * @returns {Link[]} - Array of bottom menu items
    */
   const getMenuBottom = (
     urlDonate: string,
-    urlContact: string,
     logoutAction?: () => void,
   ): Link[] => {
     const menuBottom: Link[] = [
@@ -153,11 +151,10 @@ export const useMenu = () => {
         href: urlDonate,
       },
       {
-        url: '',
+        url: routesConf['contact']['children']['fullPath'],
         icon: 'svguse:icons/drawer_menu/icons.svg#lucide-mail-question',
         name: 'contact',
         title: 'contact',
-        href: urlContact,
       },
       {
         url: '',

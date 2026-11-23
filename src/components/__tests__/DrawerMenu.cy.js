@@ -356,14 +356,8 @@ describe('DrawerMenu', () => {
         defaultLocale,
         i18n,
       );
-      const urlContact = getApiBaseUrlWithLang(
-        null,
-        rideToWorkByBikeConfig.urlContact,
-        defaultLocale,
-        i18n,
-      );
       const logoutAction = cy.spy().as('logoutSpy');
-      const menuBottom = getMenuBottom(urlDonate, urlContact, logoutAction);
+      const menuBottom = getMenuBottom(urlDonate, logoutAction);
       cy.mount(DrawerMenu, {
         props: {
           items: menuBottom,
@@ -404,35 +398,15 @@ describe('DrawerMenu', () => {
         });
     });
 
-    it('renders contact item with correct href - default lang', () => {
+    it('renders contact item linking to internal contact page', () => {
       cy.dataCy(selectorDrawerMenuItem)
         .contains(i18n.global.t('drawerMenu.contact'))
         .should('be.visible')
-        .and(
-          'have.attr',
-          'href',
-          getApiBaseUrlWithLang(
-            null,
-            rideToWorkByBikeConfig.urlContact,
-            defaultLocale,
-            i18n,
-          ),
-        )
-        .should('have.attr', 'target', '_blank')
+        .and('not.have.attr', 'target');
+      cy.dataCy(selectorDrawerMenuItem)
+        .contains(i18n.global.t('drawerMenu.contact'))
         .invoke('attr', 'href')
-        .then((href) => {
-          cy.request({
-            url: href,
-            failOnStatusCode: failOnStatusCode,
-            headers: { ...userAgentHeader },
-          }).then((resp) => {
-            if (resp.status === httpTooManyRequestsStatus) {
-              cy.log(httpTooManyRequestsStatusMessage);
-              return;
-            }
-            expect(resp.status).to.eq(httpSuccessfullStatus);
-          });
-        });
+        .should('contain', routesConf['contact']['children']['fullPath']);
     });
 
     it('renders logout item and calls logout action on click', () => {
@@ -460,14 +434,8 @@ describe('DrawerMenu', () => {
         defaultLocale,
         i18n,
       );
-      const urlContact = getApiBaseUrlWithLang(
-        null,
-        rideToWorkByBikeConfig.urlContact,
-        defaultLocale,
-        i18n,
-      );
       const logoutAction = cy.spy().as('logoutSpy');
-      const menuBottom = getMenuBottom(urlDonate, urlContact, logoutAction);
+      const menuBottom = getMenuBottom(urlDonate, logoutAction);
       cy.mount(DrawerMenu, {
         props: {
           items: menuBottom,
@@ -487,40 +455,6 @@ describe('DrawerMenu', () => {
           getApiBaseUrlWithLang(
             null,
             rideToWorkByBikeConfig.urlDonate,
-            defaultLocale,
-            i18n,
-          ),
-        )
-        .should('have.attr', 'target', '_blank')
-        .invoke('attr', 'href')
-        .then((href) => {
-          if (i18n.lang === enLangCode) href.includes(enLangCode);
-          cy.request({
-            url: href,
-            failOnStatusCode: failOnStatusCode,
-            headers: { ...userAgentHeader },
-          }).then((resp) => {
-            if (resp.status === httpTooManyRequestsStatus) {
-              cy.log(httpTooManyRequestsStatusMessage);
-              return;
-            }
-            expect(resp.status).to.eq(httpSuccessfullStatus);
-          });
-        });
-    });
-
-    it('renders contact item with correct href - en lang (localized URL link)', () => {
-      const enLangCode = 'en';
-
-      cy.dataCy(selectorDrawerMenuItem)
-        .contains(i18n.global.t('drawerMenu.contact'))
-        .should('be.visible')
-        .and(
-          'have.attr',
-          'href',
-          getApiBaseUrlWithLang(
-            null,
-            rideToWorkByBikeConfig.urlContact,
             defaultLocale,
             i18n,
           ),

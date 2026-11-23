@@ -128,6 +128,13 @@ const routesConf: RoutesConf = {
       name: 'results-detail-performance',
     },
   },
+  contact: {
+    path: '/contact',
+    children: {
+      fullPath: '/contact',
+      name: 'contact',
+    },
+  },
   diplomas: {
     path: '/diplomas',
     children: {
