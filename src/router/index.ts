@@ -28,6 +28,7 @@ interface RouterState {
   isAppAccessible: boolean;
   isRegistrationComplete: boolean;
   isUserOrganizationAdmin: boolean;
+  isNonParticipatingCoordinator: boolean;
   isRegistrationPhaseActive: boolean;
   hasOrganizationAdmin: boolean;
 }
@@ -60,6 +61,9 @@ function logRouterState(
   );
   logger?.debug(
     `Router user is organization admin <${state.isUserOrganizationAdmin}>.`,
+  );
+  logger?.debug(
+    `Router user is non-participating coordinator <${state.isNonParticipatingCoordinator}>.`,
   );
   logger?.debug(
     `Router organization has admin <${state.hasOrganizationAdmin}>.`,
@@ -246,6 +250,8 @@ export default route(function (/* { store, ssrContext } */) {
           registerChallengeStore.getIsRegistrationComplete,
         isUserOrganizationAdmin:
           registerChallengeStore.getIsUserOrganizationAdmin || false,
+        isNonParticipatingCoordinator:
+          registerChallengeStore.getIsNonParticipatingCoordinator || false,
         hasOrganizationAdmin:
           registerChallengeStore.getHasOrganizationAdmin || false,
       };
@@ -324,6 +330,7 @@ export default route(function (/* { store, ssrContext } */) {
           to,
           [
             ...ROUTE_GROUPS.FULL_APP,
+            ...ROUTE_GROUPS.PARTICIPANT,
             ...ROUTE_GROUPS.ROUTES,
             ...ROUTE_GROUPS.COORDINATOR,
           ],
@@ -334,6 +341,7 @@ export default route(function (/* { store, ssrContext } */) {
           logger,
           [
             ...ROUTE_GROUPS.FULL_APP,
+            ...ROUTE_GROUPS.PARTICIPANT,
             ...ROUTE_GROUPS.ROUTES,
             ...ROUTE_GROUPS.COORDINATOR,
           ],
@@ -360,6 +368,7 @@ export default route(function (/* { store, ssrContext } */) {
           to,
           [
             ...ROUTE_GROUPS.FULL_APP,
+            ...ROUTE_GROUPS.PARTICIPANT,
             ...ROUTE_GROUPS.ROUTES,
             ...ROUTE_GROUPS.BECOME_COORDINATOR,
           ],
@@ -370,6 +379,7 @@ export default route(function (/* { store, ssrContext } */) {
           logger,
           [
             ...ROUTE_GROUPS.FULL_APP,
+            ...ROUTE_GROUPS.PARTICIPANT,
             ...ROUTE_GROUPS.ROUTES,
             ...ROUTE_GROUPS.BECOME_COORDINATOR,
           ],
@@ -393,13 +403,21 @@ export default route(function (/* { store, ssrContext } */) {
         state.hasOrganizationAdmin &&
         !isAccessingRoutes(
           to,
-          [...ROUTE_GROUPS.FULL_APP, ...ROUTE_GROUPS.ROUTES],
+          [
+            ...ROUTE_GROUPS.FULL_APP,
+            ...ROUTE_GROUPS.PARTICIPANT,
+            ...ROUTE_GROUPS.ROUTES,
+          ],
           routesConf,
         )
       ) {
         logRouteCheck(
           logger,
-          [...ROUTE_GROUPS.FULL_APP, ...ROUTE_GROUPS.ROUTES],
+          [
+            ...ROUTE_GROUPS.FULL_APP,
+            ...ROUTE_GROUPS.PARTICIPANT,
+            ...ROUTE_GROUPS.ROUTES,
+          ],
           routesConf,
           true,
         );
@@ -498,8 +516,7 @@ export default route(function (/* { store, ssrContext } */) {
         state.isAuthenticated &&
         state.isEmailVerified &&
         state.isAppAccessible &&
-        !state.isRegistrationComplete &&
-        state.isUserOrganizationAdmin &&
+        state.isNonParticipatingCoordinator &&
         state.isRegistrationPhaseActive &&
         !isAccessingRoutes(
           to,
@@ -533,8 +550,7 @@ export default route(function (/* { store, ssrContext } */) {
         state.isAuthenticated &&
         state.isEmailVerified &&
         state.isAppAccessible &&
-        !state.isRegistrationComplete &&
-        state.isUserOrganizationAdmin &&
+        state.isNonParticipatingCoordinator &&
         !state.isRegistrationPhaseActive &&
         !isAccessingRoutes(
           to,

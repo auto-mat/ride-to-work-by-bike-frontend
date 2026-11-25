@@ -8,6 +8,13 @@ export const ROUTE_GROUPS = {
   FULL_APP: [
     'home',
     'community',
+    'profile',
+    'profile_details',
+    'profile_forms',
+    'profile_newsletter',
+    'profile_notifications',
+  ],
+  PARTICIPANT: [
     'diplomas',
     'prizes',
     'results',
@@ -15,11 +22,6 @@ export const ROUTE_GROUPS = {
     'results_report',
     'results_regularity',
     'results_performance',
-    'profile',
-    'profile_details',
-    'profile_forms',
-    'profile_newsletter',
-    'profile_notifications',
   ],
   ROUTES: [
     'routes',

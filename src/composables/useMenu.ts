@@ -23,6 +23,9 @@ export const useMenu = () => {
    *   isResultsEnabled - Whether the results are enabled
    * @param {ComputedRef<boolean | null> | boolean | null}
    *   getHasOrganizationAdmin - Whether the organization has an admin
+   * @param {ComputedRef<boolean | null> | boolean | null}
+   *   isNonParticipatingCoordinator - Whether the user is a coordinator
+   *   without registration in the current challenge
    * @param {'may' | 'october' | 'september' | 'january'}
    *   challengeMonth - Challenge month
    * @returns {Link[]} - Array of top menu items
@@ -34,6 +37,7 @@ export const useMenu = () => {
     isEntryEnabled,
     isResultsEnabled,
     getHasOrganizationAdmin,
+    isNonParticipatingCoordinator,
     challengeMonth,
   }: {
     isUserOrganizationAdmin: ComputedRef<boolean | null> | boolean | null;
@@ -42,6 +46,7 @@ export const useMenu = () => {
     isEntryEnabled: ComputedRef<boolean | null> | boolean | null;
     isResultsEnabled: ComputedRef<boolean | null> | boolean | null;
     getHasOrganizationAdmin: ComputedRef<boolean | null> | boolean | null;
+    isNonParticipatingCoordinator: ComputedRef<boolean | null> | boolean | null;
     challengeMonth: 'may' | 'october' | 'september' | 'january';
   }): Link[] => {
     let menuTop: Link[] = [
@@ -51,30 +56,42 @@ export const useMenu = () => {
         name: 'home',
         title: 'home',
       },
-      {
-        url: routesConf['routes']['children']['fullPath'],
-        icon: 'svguse:icons/drawer_menu/icons.svg#lucide-route',
-        name: 'routes',
-        title: 'routes',
-        disabled: !unref(isEntryEnabled),
-      },
-      {
-        url: routesConf['results']['children']['fullPath'],
-        icon: 'svguse:icons/drawer_menu/icons.svg#chart-graph',
-        name: 'results',
-        title: 'results',
-        disabled: !unref(isResultsEnabled),
-      },
-      {
-        url: routesConf['diplomas']['children']['fullPath'],
-        icon: 'svguse:icons/drawer_menu/icons.svg#lucide-award',
-        name: 'diplomas',
-        title: 'diplomas',
-      },
     ];
 
+    const showParticipantMenu = unref(isNonParticipatingCoordinator) === false;
+
+    if (showParticipantMenu) {
+      menuTop = [
+        ...menuTop,
+        {
+          url: routesConf['routes']['children']['fullPath'],
+          icon: 'svguse:icons/drawer_menu/icons.svg#lucide-route',
+          name: 'routes',
+          title: 'routes',
+          disabled: !unref(isEntryEnabled),
+        },
+        {
+          url: routesConf['results']['children']['fullPath'],
+          icon: 'svguse:icons/drawer_menu/icons.svg#chart-graph',
+          name: 'results',
+          title: 'results',
+          disabled: !unref(isResultsEnabled),
+        },
+        {
+          url: routesConf['diplomas']['children']['fullPath'],
+          icon: 'svguse:icons/drawer_menu/icons.svg#lucide-award',
+          name: 'diplomas',
+          title: 'diplomas',
+        },
+      ];
+    }
+
     // prizes/discounts item is hidden for september/october challenge
-    if (challengeMonth !== 'september' && challengeMonth !== 'october') {
+    if (
+      showParticipantMenu &&
+      challengeMonth !== 'september' &&
+      challengeMonth !== 'october'
+    ) {
       menuTop = [
         ...menuTop,
         {

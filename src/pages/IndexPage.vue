@@ -8,6 +8,8 @@
         <page-heading data-cy="index-title">
           {{ $t('index.title') }}
         </page-heading>
+        <!-- Messages: Coordinator participation -->
+        <coordinator-participation-messages class="q-mb-lg" />
         <!-- Countdown: Event -->
         <countdown-event
           v-if="isBeforeCompetitionStart"
@@ -17,10 +19,16 @@
         />
         <!-- Banner: Team Member Approve -->
         <banner-team-member-approve />
+        <!-- Card: Coordinator quicklinks -->
+        <card-coordinator-quicklinks
+          v-if="isNonParticipating"
+          class="q-my-xl"
+        />
         <!-- Banner: Routes -->
         <banner-routes
           v-if="
             isBannerRoutesEnabled &&
+            isParticipating &&
             !isBeforeCompetitionStart &&
             !isAfterEntryPhaseEnd
           "
@@ -30,14 +38,14 @@
         />
         <!-- Banner: App link -->
         <banner-app
-          v-if="isBannerAppEnabled"
+          v-if="isBannerAppEnabled && isParticipating"
           :banner="bannerAppData"
           class="q-my-xl"
           data-cy="banner-app"
         />
         <!-- Section: Tachometers report -->
         <results-tachometers-report
-          v-if="isResultsPhase"
+          v-if="isResultsPhase && isParticipating"
           :src="tachometersUrl"
           class="q-my-xl"
           data-cy="index-tachometers-report"
@@ -79,6 +87,7 @@
         <slider-progress
           v-if="
             isSliderProgressEnabled &&
+            isParticipating &&
             challengeStatus === ChallengeStatusEnum.during
           "
           :title="$t('index.progressSlider.title')"
@@ -94,6 +103,7 @@
         <list-card-progress
           v-if="
             isListProgressEnabled &&
+            isParticipating &&
             challengeStatus === ChallengeStatusEnum.during
           "
           :title="$t('index.cardListProgress.title')"
@@ -110,7 +120,11 @@
           class="q-mb-xl"
           data-cy="heading-background"
         />
-        <div v-if="isSectionEventsEnabled" class="q-my-xl" data-cy="list-event">
+        <div
+          v-if="isSectionEventsEnabled && isParticipating"
+          class="q-my-xl"
+          data-cy="list-event"
+        >
           <card-event
             v-for="card in cardsEvent"
             :key="card.title"
@@ -120,14 +134,14 @@
           />
         </div>
         <list-card-offer
-          v-if="isSectionOffersEnabled"
+          v-if="isSectionOffersEnabled && isParticipating"
           :title="$t('index.cardListOffer.title')"
           :cards="cardsOffer"
           class="q-my-xl"
           data-cy="list-offer"
         />
         <list-card-post
-          v-if="isSectionPostsEnabled"
+          v-if="isSectionPostsEnabled && isParticipating"
           :title="$t('index.cardListPost.title')"
           :cards="cardsPost"
           :button="{
@@ -158,7 +172,9 @@ import BannerImage from '@/components/homepage/BannerImage.vue';
 import BannerRoutes from '@/components/homepage/BannerRoutes.vue';
 import BannerTeamMemberApprove from '@/components/global/BannerTeamMemberApprove.vue';
 import CardChallenge from '@/components/homepage/CardChallenge.vue';
+import CardCoordinatorQuicklinks from '@/components/coordinator/CardCoordinatorQuicklinks.vue';
 import CardEvent from '@/components/homepage/CardEvent.vue';
+import CoordinatorParticipationMessages from '@/components/coordinator/CoordinatorParticipationMessages.vue';
 import CountdownEvent from '@/components/homepage/CountdownEvent.vue';
 import HeadingBackground from '@/components/homepage/HeadingBackground.vue';
 import ListCardFollow from '@/components/homepage/ListCardFollow.vue';
@@ -210,7 +226,9 @@ export default defineComponent({
     BannerRoutes,
     BannerTeamMemberApprove,
     CardChallenge,
+    CardCoordinatorQuicklinks,
     CardEvent,
+    CoordinatorParticipationMessages,
     CountdownEvent,
     HeadingBackground,
     ListCardFollow,
@@ -239,6 +257,13 @@ export default defineComponent({
     const isSectionEventsEnabled = false;
     const isSectionOffersEnabled = false;
     const isSectionPostsEnabled = false;
+
+    const isNonParticipating = computed(
+      () => registerChallengeStore.getIsNonParticipatingCoordinator === true,
+    );
+    const isParticipating = computed(
+      () => registerChallengeStore.getIsNonParticipatingCoordinator === false,
+    );
 
     const challengeStore = useChallengeStore();
     const challengeStatus = challengeStore.getChallengeStatus;
@@ -282,7 +307,11 @@ export default defineComponent({
         await registerChallengeStore.loadMyTeamToStore(logger);
       }
       // if citySlug is available, load posts, else we can't load posts
-      if (isSectionOffersEnabled && registerChallengeStore.getCityWpSlug) {
+      if (
+        isSectionOffersEnabled &&
+        isParticipating.value &&
+        registerChallengeStore.getCityWpSlug
+      ) {
         // refresh feed data if needed
         await feedStore.attemptFeedRefresh(
           registerChallengeStore.getCityWpSlug,
@@ -292,7 +321,9 @@ export default defineComponent({
       if (!adminCompetitionStore.getCompetitions?.length) {
         await adminCompetitionStore.loadCompetitions();
       }
-      resultsStore.loadTachometersUrl();
+      if (isParticipating.value) {
+        resultsStore.loadTachometersUrl();
+      }
     });
 
     const {
@@ -343,6 +374,8 @@ export default defineComponent({
       isSectionEventsEnabled,
       isSectionOffersEnabled,
       isSectionPostsEnabled,
+      isNonParticipating,
+      isParticipating,
       isResultsPhase,
       tachometersUrl,
     };

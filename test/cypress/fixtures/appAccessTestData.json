@@ -6,8 +6,7 @@
     "fixtureOrganizationAdmin": "apiGetIsUserOrganizationAdminResponseFalse.json",
     "fixtureHasOrganizationAdmin": "apiGetHasOrganizationAdminResponseFalse.json",
     "dates": ["2025-01-27T21:00:00.000Z", "2025-07-01T00:00:00.000Z"],
-    "access": "challenge_inactive",
-    "accessRoutes": false
+    "access": "challenge_inactive"
   },
   {
     "description": "User logged in and verified - App accessible - Registration complete - Entry phase not active - User admin - Org has admin",
@@ -21,8 +20,7 @@
       "2025-06-04T00:00:00.000Z",
       "2025-06-30T00:00:00.000Z"
     ],
-    "access": "full_app_routes_coordinator",
-    "accessRoutes": false
+    "access": "full_app_routes_coordinator"
   },
   {
     "description": "User logged in and verified - App accessible - Registration complete - Entry phase not active - User not admin - Org no admin",
@@ -36,8 +34,7 @@
       "2025-06-04T00:00:00.000Z",
       "2025-06-30T00:00:00.000Z"
     ],
-    "access": "full_app_routes_become_coordinator",
-    "accessRoutes": false
+    "access": "full_app_routes_become_coordinator"
   },
   {
     "description": "User logged in and verified - App accessible - Registration complete - Entry phase not active - User not admin - Org has admin",
@@ -51,8 +48,7 @@
       "2025-06-04T00:00:00.000Z",
       "2025-06-30T00:00:00.000Z"
     ],
-    "access": "full_app_routes",
-    "accessRoutes": false
+    "access": "full_app_routes"
   },
   {
     "description": "User logged in and verified - App accessible - Registration complete - Entry phase active - User not admin - Org no admin",
@@ -61,8 +57,7 @@
     "fixtureOrganizationAdmin": "apiGetIsUserOrganizationAdminResponseFalse.json",
     "fixtureHasOrganizationAdmin": "apiGetHasOrganizationAdminResponseFalse.json",
     "dates": ["2025-05-01T00:00:00.000Z", "2025-06-03T21:00:00.000Z"],
-    "access": "full_app_routes_become_coordinator",
-    "accessRoutes": true
+    "access": "full_app_routes_become_coordinator"
   },
   {
     "description": "User logged in and verified - App accessible - Registration complete - Entry phase active - User not admin - Org has admin",
@@ -71,8 +66,7 @@
     "fixtureOrganizationAdmin": "apiGetIsUserOrganizationAdminResponseFalse.json",
     "fixtureHasOrganizationAdmin": "apiGetHasOrganizationAdminResponseTrue.json",
     "dates": ["2025-05-01T00:00:00.000Z", "2025-06-03T21:00:00.000Z"],
-    "access": "full_app_routes",
-    "accessRoutes": true
+    "access": "full_app_routes"
   },
   {
     "description": "User logged in and verified - App accessible - Registration not complete - Registration active - User not admin - Org no admin",
@@ -81,8 +75,7 @@
     "fixtureOrganizationAdmin": "apiGetIsUserOrganizationAdminResponseFalse.json",
     "fixtureHasOrganizationAdmin": "apiGetHasOrganizationAdminResponseFalse.json",
     "dates": ["2025-01-28T00:00:00.000Z", "2025-06-01T00:00:00.000Z"],
-    "access": "register_challenge_register_coordinator",
-    "accessRoutes": false
+    "access": "register_challenge_register_coordinator"
   },
   {
     "description": "User logged in and verified - App accessible - Registration not complete - Registration active - User not admin - Org has admin",
@@ -91,8 +84,7 @@
     "fixtureOrganizationAdmin": "apiGetIsUserOrganizationAdminResponseFalse.json",
     "fixtureHasOrganizationAdmin": "apiGetHasOrganizationAdminResponseTrue.json",
     "dates": ["2025-01-28T00:00:00.000Z", "2025-06-01T00:00:00.000Z"],
-    "access": "register_challenge",
-    "accessRoutes": false
+    "access": "register_challenge"
   },
   {
     "description": "User logged in and verified - App accessible - Registration not complete - Registration not active - User not admin",
@@ -101,8 +93,7 @@
     "fixtureOrganizationAdmin": "apiGetIsUserOrganizationAdminResponseFalse.json",
     "fixtureHasOrganizationAdmin": "apiGetHasOrganizationAdminResponseFalse.json",
     "dates": ["2025-06-02T00:00:00.000Z", "2025-06-30T00:00:00.000Z"],
-    "access": "challenge_inactive",
-    "accessRoutes": false
+    "access": "challenge_inactive"
   },
   {
     "description": "User logged in and verified - App accessible - Registration not complete - User Admin - Registration active - Entry phase active",
@@ -111,8 +102,7 @@
     "fixtureOrganizationAdmin": "apiGetIsUserOrganizationAdminResponseTrue.json",
     "fixtureHasOrganizationAdmin": "apiGetHasOrganizationAdminResponseTrue.json",
     "dates": ["2025-01-28T00:00:00.000Z", "2025-04-30T00:00:00.000Z"],
-    "access": "full_app_coordinator_register_challenge",
-    "accessRoutes": false
+    "access": "full_app_coordinator_register_challenge"
   },
   {
     "description": "User logged in and verified - App accessible - Registration not complete - User Admin - Registration active - Entry phase active",
@@ -121,8 +111,7 @@
     "fixtureOrganizationAdmin": "apiGetIsUserOrganizationAdminResponseTrue.json",
     "fixtureHasOrganizationAdmin": "apiGetHasOrganizationAdminResponseTrue.json",
     "dates": ["2025-05-01T00:00:00.000Z", "2025-06-01T00:00:00.000Z"],
-    "access": "full_app_coordinator_register_challenge",
-    "accessRoutes": true
+    "access": "full_app_coordinator_register_challenge"
   },
   {
     "description": "User logged in and verified - App accessible - Registration not complete - User Admin - Registration not active - Entry phase active",
@@ -131,8 +120,7 @@
     "fixtureOrganizationAdmin": "apiGetIsUserOrganizationAdminResponseTrue.json",
     "fixtureHasOrganizationAdmin": "apiGetHasOrganizationAdminResponseTrue.json",
     "dates": ["2025-06-02T00:00:00.000Z", "2025-06-03T21:00:00.000Z"],
-    "access": "full_app",
-    "accessRoutes": true
+    "access": "full_app_coordinator"
   },
   {
     "description": "User logged in and verified - App accessible - Registration not complete - User Admin - Registration not active - Entry phase not active",
@@ -141,7 +129,6 @@
     "fixtureOrganizationAdmin": "apiGetIsUserOrganizationAdminResponseTrue.json",
     "fixtureHasOrganizationAdmin": "apiGetHasOrganizationAdminResponseTrue.json",
     "dates": ["2025-06-04T00:00:00.000Z", "2025-06-30T00:00:00.000Z"],
-    "access": "full_app",
-    "accessRoutes": false
+    "access": "full_app_coordinator"
   }
 ]

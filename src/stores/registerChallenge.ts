@@ -430,6 +430,12 @@ export const useRegisterChallengeStore = defineStore('registerChallenge', {
     },
     getIsUserOrganizationAdmin: (state): boolean | null =>
       state.isUserOrganizationAdmin,
+    getIsNonParticipatingCoordinator(): boolean | null {
+      if (this.getIsUserOrganizationAdmin === null) return null;
+      return this.getIsUserOrganizationAdmin && !this.getIsRegistrationComplete;
+    },
+    getIsLoadingRegisterChallenge: (state): boolean =>
+      state.isLoadingRegisterChallenge,
     getIsLoadingUserOrganizationAdmin: (state): boolean =>
       state.isLoadingUserOrganizationAdmin,
     getIsUserStaff: (state): boolean | null => state.personalDetails.isStaff,

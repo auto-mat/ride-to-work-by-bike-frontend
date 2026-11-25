@@ -928,6 +928,61 @@ describe('Home page', () => {
     });
   });
 
+  context('non-participating coordinator during results phase', () => {
+    beforeEach(() => {
+      cy.clock(systemTimeChallengeActive, ['Date']);
+      cy.get('@config').then((config) => {
+        cy.interceptThisCampaignGetApi(config, defLocale);
+        cy.fixture('apiGetRegisterChallengeCompanyWaiting').then(
+          (responseRegisterChallenge) => {
+            cy.interceptRegisterChallengeGetApi(
+              config,
+              defLocale,
+              responseRegisterChallenge,
+            );
+          },
+        );
+        cy.fixture('apiGetIsUserOrganizationAdminResponseTrue').then(
+          (response) => {
+            cy.interceptIsUserOrganizationAdminGetApi(
+              config,
+              defLocale,
+              response,
+            );
+          },
+        );
+      });
+      cy.visit(Cypress.config('baseUrl'));
+      cy.waitForThisCampaignApi();
+      cy.fixture('apiGetIsUserOrganizationAdminResponseTrue').then(
+        (response) => {
+          cy.waitForIsUserOrganizationAdminApi(response);
+        },
+      );
+    });
+
+    it('shows coordinator content instead of personal results', () => {
+      cy.dataCy(
+        'coordinator-participation-message-statusNonParticipating',
+      ).should('be.visible');
+      cy.dataCy('card-coordinator-quicklinks').should('be.visible');
+      cy.dataCy('index-tachometers-report').should('not.exist');
+      cy.window().should('have.property', 'i18n');
+      cy.window().then((win) => {
+        cy.dataCy('q-drawer').within(() => {
+          cy.dataCy('drawer-menu-item')
+            .contains(win.i18n.global.t('drawerMenu.coordinator'))
+            .should('be.visible');
+          ['routes', 'results', 'diplomas', 'discounts'].forEach((item) => {
+            cy.dataCy('drawer-menu-item')
+              .contains(win.i18n.global.t(`drawerMenu.${item}`))
+              .should('not.exist');
+          });
+        });
+      });
+    });
+  });
+
   context('challenge results dialog', () => {
     beforeEach(() => {
       cy.viewport('macbook-16');

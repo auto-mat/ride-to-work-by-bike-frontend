@@ -3133,6 +3133,7 @@ Cypress.Commands.add(
         isEntryEnabled: true,
         isResultsEnabled: true,
         getHasOrganizationAdmin: true,
+        isNonParticipatingCoordinator: false,
         challengeMonth: 'may',
       }),
     ).then((menuTop) => {
