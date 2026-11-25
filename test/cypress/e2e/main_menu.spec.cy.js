@@ -12,7 +12,7 @@ describe('Profile page', () => {
         cy.fixture('apiGetThisCampaignMay.json').then((campaign) => {
           cy.interceptThisCampaignGetApi(config, defLocale, campaign);
         });
-        cy.fixture('apiGetRegisterChallengeIndividualPaid.json').then(
+        cy.fixture('apiGetRegisterChallengeIndividualPaidComplete.json').then(
           (response) => {
             cy.interceptRegisterChallengeGetApi(config, defLocale, response);
           },
