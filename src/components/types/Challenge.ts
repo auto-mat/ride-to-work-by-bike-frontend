@@ -51,6 +51,34 @@ export interface Campaign {
   benefitial_admission_fee_company: number;
 }
 
+export interface CampaignTypeBillingDetails {
+  address: string;
+  bank_account_number: string;
+  bank_name: string;
+  bic_swift: string;
+  company_id: string;
+  iban: string;
+  name: string;
+  vat_number: string;
+}
+
+export interface CampaignType {
+  id: number;
+  slug: string;
+  name: string;
+  name_en: string | null;
+  name_cs: string;
+  web: string;
+  campaigns: string[];
+  frontend_url: string;
+  contact_email: string;
+  organization_coordinator_contact_email: string;
+  city_coordinator_contact_email: string;
+  billing_details: CampaignTypeBillingDetails | null;
+  faq_url: string;
+  faq_organization_coordinator_url: string;
+}
+
 export interface ThisCampaignResponse {
   count: number;
   next: string;

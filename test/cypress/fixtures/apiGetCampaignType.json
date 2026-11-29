@@ -1,0 +1,28 @@
+{
+  "id": 4,
+  "slug": "dpnk",
+  "name": "Do práce na kole",
+  "name_en": null,
+  "name_cs": "Do práce na kole",
+  "web": "https://dopracenakole.cz",
+  "campaigns": [
+    "https://dpnk.dopracenakole.cz/rest/campaign/262/",
+    "https://dpnk.dopracenakole.cz/rest/campaign/263/"
+  ],
+  "frontend_url": "https://dpnk.dopracenakole.cz/",
+  "contact_email": "kontakt@dopracenakole.cz",
+  "organization_coordinator_contact_email": "firmy@dopracenakole.cz",
+  "city_coordinator_contact_email": "mesta@dopracenakole.cz",
+  "billing_details": {
+    "address": "Slezská 2033/11, 120 00 Praha 2",
+    "bank_account_number": "2601085491/2010",
+    "bank_name": "Fio Banka",
+    "bic_swift": "FIOBCZPPXXX",
+    "company_id": "22670319",
+    "iban": "CZ57 2010 0000 0026 0108 5491",
+    "name": "Auto*Mat, z. s.",
+    "vat_number": "CZ22670319"
+  },
+  "faq_url": "https://dopracenakole.cz/o-vyzve/faq",
+  "faq_organization_coordinator_url": "https://dopracenakole.cz/casto-kladene-dotazy-firemnich-koordinatoru-faq"
+}
