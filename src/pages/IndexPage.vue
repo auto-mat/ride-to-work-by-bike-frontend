@@ -19,11 +19,6 @@
         />
         <!-- Banner: Team Member Approve -->
         <banner-team-member-approve />
-        <!-- Card: Coordinator quicklinks -->
-        <card-coordinator-quicklinks
-          v-if="isNonParticipating"
-          class="q-my-xl"
-        />
         <!-- Banner: Routes -->
         <banner-routes
           v-if="
@@ -50,6 +45,8 @@
           class="q-my-xl"
           data-cy="index-tachometers-report"
         />
+        <!-- Card: Coordinator quicklinks -->
+        <card-coordinator-quicklinks v-if="isCoordinator" class="q-my-xl" />
         <list-challenges />
         <!-- Section: Future challenges -->
         <template
@@ -258,8 +255,8 @@ export default defineComponent({
     const isSectionOffersEnabled = false;
     const isSectionPostsEnabled = false;
 
-    const isNonParticipating = computed(
-      () => registerChallengeStore.getIsNonParticipatingCoordinator === true,
+    const isCoordinator = computed(
+      () => registerChallengeStore.getIsUserOrganizationAdmin === true,
     );
     const isParticipating = computed(
       () => registerChallengeStore.getIsNonParticipatingCoordinator === false,
@@ -374,7 +371,7 @@ export default defineComponent({
       isSectionEventsEnabled,
       isSectionOffersEnabled,
       isSectionPostsEnabled,
-      isNonParticipating,
+      isCoordinator,
       isParticipating,
       isResultsPhase,
       tachometersUrl,

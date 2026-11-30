@@ -5,8 +5,7 @@
  * @description * Use this component to show quick links into company
  * coordinator administration.
  *
- * Note: This component is used on `IndexPage` for non-participating
- * coordinators.
+ * Note: This component is used on `IndexPage` for coordinators.
  *
  * @example
  * <card-coordinator-quicklinks />

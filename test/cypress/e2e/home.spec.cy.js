@@ -891,7 +891,66 @@ describe('Home page', () => {
           'src',
           tachometersResponse.response.data_report_url,
         );
+        cy.dataCy('card-coordinator-quicklinks').should('not.exist');
       });
+    });
+  });
+
+  context('participating coordinator during results phase', () => {
+    beforeEach(() => {
+      cy.viewport('macbook-16');
+      cy.clock(systemTimeChallengeActive, ['Date']);
+      cy.get('@config').then((config) => {
+        cy.interceptThisCampaignGetApi(config, defLocale);
+        cy.fixture('apiGetRegisterChallengeIndividualPaidComplete').then(
+          (responseRegisterChallenge) => {
+            cy.interceptRegisterChallengeGetApi(
+              config,
+              defLocale,
+              responseRegisterChallenge,
+            );
+          },
+        );
+        cy.fixture('apiGetIsUserOrganizationAdminResponseTrue').then(
+          (response) => {
+            cy.interceptIsUserOrganizationAdminGetApi(
+              config,
+              defLocale,
+              response,
+            );
+          },
+        );
+        cy.fixture('apiGetResultsResponses').then((resultsResponses) => {
+          const tachometersResponse = resultsResponses.find(
+            (resultsResponse) => resultsResponse.key === 'tachometers',
+          );
+          cy.interceptGetResultsApi(
+            config,
+            defLocale,
+            tachometersResponse.key,
+            tachometersResponse.response,
+          );
+        });
+      });
+      cy.visit(Cypress.config('baseUrl'));
+      cy.waitForThisCampaignApi();
+      cy.fixture('apiGetIsUserOrganizationAdminResponseTrue').then(
+        (response) => {
+          cy.waitForIsUserOrganizationAdminApi(response);
+        },
+      );
+    });
+
+    it('shows coordinator quicklinks below tachometers report', () => {
+      cy.dataCy('coordinator-participation-message-statusParticipating').should(
+        'be.visible',
+      );
+      cy.dataCy('index-tachometers-report').should('be.visible');
+      cy.dataCy('card-coordinator-quicklinks').should('be.visible');
+      cy.testElementsStacked(
+        'index-tachometers-report',
+        'card-coordinator-quicklinks',
+      );
     });
   });
 
