@@ -1,9 +1,18 @@
+import { colors } from 'quasar';
 import CoordinatorParticipationMessages from '@/components/coordinator/CoordinatorParticipationMessages.vue';
 import { i18n } from '../../boot/i18n';
+import { rideToWorkByBikeConfig } from '../../boot/global_vars';
 import route from '../../router';
 import { routesConf } from '../../router/routes_conf';
 import { useChallengeStore } from '../../stores/challenge';
 import { useRegisterChallengeStore } from '../../stores/registerChallenge';
+
+// colors
+const { getPaletteColor, changeAlpha } = colors;
+const secondaryOpacity = changeAlpha(
+  getPaletteColor('secondary'),
+  rideToWorkByBikeConfig.colorSecondaryBackgroundOpacity,
+);
 
 // variables
 const dateRegistrationPhase = new Date('2025-02-01T00:00:00.000Z');
@@ -68,12 +77,18 @@ describe('<CoordinatorParticipationMessages>', () => {
         isUserOrganizationAdmin: true,
         isComplete: true,
       });
+      cy.dataCy('coordinator-participation-message-statusParticipating').should(
+        'have.backgroundColor',
+        secondaryOpacity,
+      );
       cy.dataCy('coordinator-participation-message-statusParticipating').within(
         () => {
-          cy.dataCy('coordinator-participation-message-title').should(
-            'have.text',
-            i18n.global.t('coordinator.titleStatusParticipating'),
-          );
+          cy.dataCy('coordinator-participation-message-title')
+            .should('match', 'h2')
+            .and(
+              'have.text',
+              i18n.global.t('coordinator.titleStatusParticipating'),
+            );
           cy.dataCy('coordinator-participation-message-text').should(
             'have.text',
             i18n.global.t('coordinator.textStatusParticipating'),
