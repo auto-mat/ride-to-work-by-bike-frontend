@@ -93,6 +93,17 @@ describe('<RoutesCalendar>', () => {
     });
 
     coreTests();
+
+    it('updates top title when navigating between months', () => {
+      cy.dataCy(selectorCalendarTitle).should('contain', 'květen 2025');
+      cy.dataCy('calendar-navigation-previous-button').click();
+      cy.dataCy(selectorCalendarTitle).should('contain', 'duben 2025');
+      cy.dataCy('calendar-navigation-next-button').click();
+      cy.dataCy('calendar-navigation-next-button').click();
+      cy.dataCy(selectorCalendarTitle).should('contain', 'červen 2025');
+      cy.dataCy('calendar-navigation-today').click();
+      cy.dataCy(selectorCalendarTitle).should('contain', 'květen 2025');
+    });
   });
 
   context(

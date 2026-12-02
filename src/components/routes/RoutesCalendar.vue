@@ -135,11 +135,17 @@ export default defineComponent({
       '--calendar-border-current': `${primary} 2px solid`,
     };
 
-    // Compute month name and year for title
+    // Title follows calendar navigation, which updates selectedDate
     const monthNameAndYear = computed((): string => {
-      const date = new Date();
-      const month = date.toLocaleString(locale.value, { month: 'long' });
-      const year = date.toLocaleString(locale.value, { year: 'numeric' });
+      const displayedDate = selectedDate.value
+        ? date.extractDate(selectedDate.value, apiDateFormat)
+        : new Date();
+      const month = displayedDate.toLocaleString(locale.value, {
+        month: 'long',
+      });
+      const year = displayedDate.toLocaleString(locale.value, {
+        year: 'numeric',
+      });
       return `${month} ${year}`;
     });
 
