@@ -4639,10 +4639,10 @@ object-inspect@^1.13.3, object-inspect@^1.13.4:
   resolved "https://registry.yarnpkg.com/object-inspect/-/object-inspect-1.13.4.tgz#8375265e21bc20d0fa582c22e1b13485d6e00213"
   integrity sha512-W67iLl4J2EXEGTbfeHCffrjDfitvLANg0UlX3wFUUSTx92KXRFegMHUVgSqE+wvhAbi4WqjGg9czysTV2Epbew==
 
-odf-kit@^0.14.0:
-  version "0.14.6"
-  resolved "https://registry.yarnpkg.com/odf-kit/-/odf-kit-0.14.6.tgz#8bcd491ec0f9f3122e4d26063491f8c8fb83dc06"
-  integrity sha512-3ErRFWKvN1tF/KeATZmxAvTTs3xa4VeZOW71xVIgyjG9ForapkOkkwdRbA9iDAlXjp/ZKW4HCmN/jkzkEgFu+A==
+odf-kit@^0.15.0:
+  version "0.15.0"
+  resolved "https://registry.yarnpkg.com/odf-kit/-/odf-kit-0.15.0.tgz#3281709b13191b1a2809882f23d47282d14ffac5"
+  integrity sha512-FGvhOvirTGDMuYLjYSxd/bUOMOqyJ/NYmszl/v4KTMH4QRXjvsJAw4cv4InJFGtWE9Krgp8pCJC4MDwpkF382Q==
   dependencies:
     fflate "^0.8.2"
     marked "^18.0.0"
