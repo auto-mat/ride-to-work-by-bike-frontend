@@ -47,6 +47,7 @@ describe('DrawerMenu', () => {
           isEntryEnabled: true,
           isResultsEnabled: true,
           getHasOrganizationAdmin: true,
+          isNonParticipatingCoordinator: false,
           challengeMonth: 'may',
         }),
       ).then((menuTop) => {
@@ -88,6 +89,7 @@ describe('DrawerMenu', () => {
           isEntryEnabled: true,
           isResultsEnabled: true,
           getHasOrganizationAdmin: true,
+          isNonParticipatingCoordinator: false,
           challengeMonth: 'may',
         }),
       ).then((menuTop) => {
@@ -133,6 +135,7 @@ describe('DrawerMenu', () => {
           isEntryEnabled: true,
           isResultsEnabled: true,
           getHasOrganizationAdmin: false,
+          isNonParticipatingCoordinator: false,
           challengeMonth: 'may',
         }),
       ).then((menuTop) => {
@@ -187,6 +190,7 @@ describe('DrawerMenu', () => {
           isEntryEnabled: true,
           isResultsEnabled: true,
           getHasOrganizationAdmin: true,
+          isNonParticipatingCoordinator: false,
           challengeMonth: 'may',
         }),
       ).then((menuTop) => {
@@ -259,6 +263,7 @@ describe('DrawerMenu', () => {
           isEntryEnabled: false,
           isResultsEnabled: true,
           getHasOrganizationAdmin: true,
+          isNonParticipatingCoordinator: false,
           challengeMonth: 'may',
         }),
       ).then((menuTop) => {
@@ -294,6 +299,7 @@ describe('DrawerMenu', () => {
           isEntryEnabled: true,
           isResultsEnabled: true,
           getHasOrganizationAdmin: true,
+          isNonParticipatingCoordinator: false,
           challengeMonth: 'may',
         }),
       ).then((menuTop) => {
@@ -329,6 +335,7 @@ describe('DrawerMenu', () => {
           isEntryEnabled: true,
           isResultsEnabled: false,
           getHasOrganizationAdmin: true,
+          isNonParticipatingCoordinator: false,
           challengeMonth: 'may',
         }),
       ).then((menuTop) => {

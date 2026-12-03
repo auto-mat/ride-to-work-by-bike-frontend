@@ -100,6 +100,9 @@ export default defineComponent({
     const getHasOrganizationAdmin = computed(
       () => registerChallengeStore.getHasOrganizationAdmin,
     );
+    const isNonParticipatingCoordinator = computed(
+      () => registerChallengeStore.getIsNonParticipatingCoordinator,
+    );
     const { isEntryEnabled, isResultsEnabled } = useRoutes();
 
     const {
@@ -125,6 +128,7 @@ export default defineComponent({
         isEntryEnabled,
         isResultsEnabled,
         getHasOrganizationAdmin,
+        isNonParticipatingCoordinator,
         challengeMonth,
       });
     });

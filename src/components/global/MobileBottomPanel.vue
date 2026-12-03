@@ -53,6 +53,9 @@ export default defineComponent({
     const getHasOrganizationAdmin = computed(
       () => registerChallengeStore.getHasOrganizationAdmin,
     );
+    const isNonParticipatingCoordinator = computed(
+      () => registerChallengeStore.getIsNonParticipatingCoordinator,
+    );
     const { isEntryEnabled, isResultsEnabled } = useRoutes();
     const { getMenuTop, getMenuBottom } = useMenu();
 
@@ -82,6 +85,7 @@ export default defineComponent({
         isEntryEnabled,
         isResultsEnabled,
         getHasOrganizationAdmin,
+        isNonParticipatingCoordinator,
         challengeMonth,
       });
     });

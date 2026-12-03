@@ -519,6 +519,7 @@ describe('Router rules', () => {
                   ROUTE_GROUPS.VERIFY_EMAIL,
                   ROUTE_GROUPS.REGISTER_CHALLENGE,
                   ROUTE_GROUPS.FULL_APP,
+                  ROUTE_GROUPS.PARTICIPANT,
                   ROUTE_GROUPS.ROUTES,
                   ROUTE_GROUPS.COORDINATOR,
                   ROUTE_GROUPS.REGISTER_COORDINATOR,
@@ -533,6 +534,7 @@ describe('Router rules', () => {
               cy.testRouteGroupsAccessible(
                 [
                   ROUTE_GROUPS.FULL_APP,
+                  ROUTE_GROUPS.PARTICIPANT,
                   ROUTE_GROUPS.ROUTES,
                   ROUTE_GROUPS.COORDINATOR,
                 ],
@@ -556,6 +558,7 @@ describe('Router rules', () => {
               cy.testRouteGroupsAccessible(
                 [
                   ROUTE_GROUPS.FULL_APP,
+                  ROUTE_GROUPS.PARTICIPANT,
                   ROUTE_GROUPS.ROUTES,
                   ROUTE_GROUPS.BECOME_COORDINATOR,
                 ],
@@ -577,7 +580,11 @@ describe('Router rules', () => {
               // home page title
               cy.dataCy('index-title').should('be.visible');
               cy.testRouteGroupsAccessible(
-                [ROUTE_GROUPS.FULL_APP, ROUTE_GROUPS.ROUTES],
+                [
+                  ROUTE_GROUPS.FULL_APP,
+                  ROUTE_GROUPS.PARTICIPANT,
+                  ROUTE_GROUPS.ROUTES,
+                ],
                 'home',
               );
               cy.testRouteGroupsInaccessible(
@@ -612,6 +619,7 @@ describe('Router rules', () => {
                   ROUTE_GROUPS.VERIFY_EMAIL,
                   ROUTE_GROUPS.CHALLENGE_INACTIVE,
                   ROUTE_GROUPS.FULL_APP,
+                  ROUTE_GROUPS.PARTICIPANT,
                   ROUTE_GROUPS.ROUTES,
                   ROUTE_GROUPS.COORDINATOR,
                   ROUTE_GROUPS.BECOME_COORDINATOR,
@@ -631,6 +639,7 @@ describe('Router rules', () => {
                   ROUTE_GROUPS.VERIFY_EMAIL,
                   ROUTE_GROUPS.CHALLENGE_INACTIVE,
                   ROUTE_GROUPS.FULL_APP,
+                  ROUTE_GROUPS.PARTICIPANT,
                   ROUTE_GROUPS.ROUTES,
                   ROUTE_GROUPS.COORDINATOR,
                   ROUTE_GROUPS.REGISTER_COORDINATOR,
@@ -655,6 +664,7 @@ describe('Router rules', () => {
                   ROUTE_GROUPS.LOGIN,
                   ROUTE_GROUPS.VERIFY_EMAIL,
                   ROUTE_GROUPS.CHALLENGE_INACTIVE,
+                  ROUTE_GROUPS.PARTICIPANT,
                   ROUTE_GROUPS.ROUTES,
                   ROUTE_GROUPS.REGISTER_COORDINATOR,
                   ROUTE_GROUPS.BECOME_COORDINATOR,
@@ -675,6 +685,7 @@ describe('Router rules', () => {
                   ROUTE_GROUPS.VERIFY_EMAIL,
                   ROUTE_GROUPS.CHALLENGE_INACTIVE,
                   ROUTE_GROUPS.REGISTER_CHALLENGE,
+                  ROUTE_GROUPS.PARTICIPANT,
                   ROUTE_GROUPS.ROUTES,
                   ROUTE_GROUPS.REGISTER_COORDINATOR,
                   ROUTE_GROUPS.BECOME_COORDINATOR,
@@ -682,25 +693,25 @@ describe('Router rules', () => {
                 'home',
               );
             }
-            // test access to routes via checking menu item disabled state
+            // participant menu items hidden for non-participating coordinator
             if (
-              ['full_app', 'full_app_coordinator_register_challenge'].includes(
-                test.access,
-              )
+              [
+                'full_app_coordinator',
+                'full_app_coordinator_register_challenge',
+              ].includes(test.access)
             ) {
               cy.window().should('have.property', 'i18n');
               cy.window().then((win) => {
-                if (test.accessRoutes) {
-                  cy.dataCy('drawer-menu-item')
-                    .contains(win.i18n.global.t('drawerMenu.routes'))
-                    .should('be.visible')
-                    .and('not.have.class', 'disabled');
-                } else {
-                  cy.dataCy('drawer-menu-item')
-                    .contains(win.i18n.global.t('drawerMenu.routes'))
-                    .should('be.visible')
-                    .and('have.class', 'disabled');
-                }
+                ['routes', 'results', 'diplomas', 'discounts'].forEach(
+                  (item) => {
+                    cy.dataCy('drawer-menu-item')
+                      .contains(win.i18n.global.t(`drawerMenu.${item}`))
+                      .should('not.exist');
+                  },
+                );
+                cy.dataCy('drawer-menu-item')
+                  .contains(win.i18n.global.t('drawerMenu.coordinator'))
+                  .should('be.visible');
               });
             }
           }

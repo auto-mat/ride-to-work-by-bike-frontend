@@ -44,7 +44,9 @@ describe('Register Challenge - Payment step', () => {
       // visit profile page
       cy.visit('#' + routesConf['profile']['children']['fullPath']);
       cy.dataCy('profile-page-title').should('be.visible');
-      cy.dataCy('coordinator-registration-link')
+      cy.dataCy(
+        'coordinator-participation-message-linkNonParticipatingToRegistration',
+      )
         .should('exist')
         .and('be.visible');
     });
@@ -74,7 +76,9 @@ describe('Register Challenge - Payment step', () => {
       // visit profile page
       cy.visit('#' + routesConf['profile']['children']['fullPath']);
       cy.dataCy('profile-page-title').should('be.visible');
-      cy.dataCy('coordinator-registration-link').should('not.exist');
+      cy.dataCy(
+        'coordinator-participation-message-linkNonParticipatingToRegistration',
+      ).should('not.exist');
     });
   });
 
@@ -102,7 +106,9 @@ describe('Register Challenge - Payment step', () => {
       // visit profile page
       cy.visit('#' + routesConf['profile']['children']['fullPath']);
       cy.dataCy('profile-page-title').should('be.visible');
-      cy.dataCy('coordinator-registration-link').should('not.exist');
+      cy.dataCy(
+        'coordinator-participation-message-linkNonParticipatingToRegistration',
+      ).should('not.exist');
     });
   });
 });

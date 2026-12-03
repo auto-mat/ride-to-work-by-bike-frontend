@@ -157,6 +157,7 @@ export const testDesktopSidebar = (): void => {
           isEntryEnabled: true,
           isResultsEnabled: true,
           getHasOrganizationAdmin: true,
+          isNonParticipatingCoordinator: false,
           challengeMonth: 'may',
         }).length > 0
       ) {
