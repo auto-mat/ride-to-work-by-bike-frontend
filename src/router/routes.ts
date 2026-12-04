@@ -248,6 +248,18 @@ const routes: RouteRecordRaw[] = [
       },
     ],
   },
+  // contact
+  {
+    path: routesConf['contact']['path'],
+    component: () => import('@/layouts/MainLayout.vue'),
+    children: [
+      {
+        path: '',
+        name: routesConf['contact']['children']['name'],
+        component: () => import('@/pages/ContactPage.vue'),
+      },
+    ],
+  },
   // diplomas
   {
     path: routesConf['diplomas']['path'],

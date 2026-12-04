@@ -263,6 +263,14 @@ Cypress.Commands.add('stripHtmlTags', (htmlString) => {
   cy.wrap(htmlString.replace(/<\/?[^>]+(>|$)/g, ''));
 });
 
+/**
+ * Collapse whitespace (line breaks, indentation) into single spaces
+ * @param {string} string - String with whitespace
+ */
+Cypress.Commands.add('stripWhitespace', (string) => {
+  cy.wrap(string.replace(/\s+/g, ' ').trim());
+});
+
 Cypress.Commands.add('decodeHtmlEntities', (htmlString) => {
   cy.wrap(htmlString).then((str) => {
     const div = document.createElement('div');
@@ -770,6 +778,59 @@ Cypress.Commands.add('waitForThisCampaignApi', (responseBody = null) => {
         );
         expect(thisCampaignRequest.response.body).to.deep.equal(
           responseBody ? responseBody : thisCampaignResponse,
+        );
+      }
+    });
+  });
+});
+
+/**
+ * Intercept campaign type GET API call
+ * The URL is taken from the `campaign_type` field of the this campaign
+ * fixture, so it always matches the URL the app gets from the API.
+ * Provides `@getCampaignType` alias
+ * @param {Object} config - App global config
+ * @param {Object|String} i18n - i18n instance or locale lang string e.g. en
+ * @param {Object} responseBody - Override default response body
+ * @param {Number} responseStatusCode - Override default response HTTP status code
+ */
+Cypress.Commands.add(
+  'interceptCampaignTypeGetApi',
+  (config, i18n, responseBody = null, responseStatusCode = null) => {
+    cy.fixture('apiGetThisCampaign').then((thisCampaignResponse) => {
+      const urlLocalized = getApiBaseUrlWithLang(
+        null,
+        thisCampaignResponse.results[0].campaign_type,
+        config.apiDefaultLang,
+        i18n,
+      );
+      cy.fixture('apiGetCampaignType').then((defaultResponse) => {
+        cy.intercept('GET', urlLocalized, {
+          statusCode: responseStatusCode || httpSuccessfullStatus,
+          body: responseBody || defaultResponse,
+        }).as('getCampaignType');
+      });
+    });
+  },
+);
+
+/**
+ * Wait for intercept campaign type API call and compare response object
+ * Wait for `@getCampaignType` intercept
+ * @param {Object} expectedResponse - Expected response body
+ */
+Cypress.Commands.add('waitForCampaignTypeGetApi', (expectedResponse = null) => {
+  cy.fixture('apiGetCampaignType').then((defaultResponse) => {
+    cy.wait('@getCampaignType').then((getCampaignType) => {
+      expect(getCampaignType.request.headers.authorization).to.include(
+        bearerTokeAuth,
+      );
+      if (getCampaignType.response) {
+        expect(getCampaignType.response.statusCode).to.equal(
+          httpSuccessfullStatus,
+        );
+        expect(getCampaignType.response.body).to.deep.equal(
+          expectedResponse || defaultResponse,
         );
       }
     });
@@ -3119,12 +3180,6 @@ Cypress.Commands.add(
       defLocale,
       i18n,
     );
-    const urlContact = getApiBaseUrlWithLang(
-      null,
-      config.urlContact,
-      defLocale,
-      i18n,
-    );
     cy.wrap(
       getMenuTop({
         isUserOrganizationAdmin,
@@ -3136,7 +3191,7 @@ Cypress.Commands.add(
         challengeMonth: 'may',
       }),
     ).then((menuTop) => {
-      cy.wrap(getMenuBottom(urlDonate, urlContact)).then((menuBottom) => {
+      cy.wrap(getMenuBottom(urlDonate)).then((menuBottom) => {
         // Check footer panel menu
         cy.dataCy('footer-panel-menu').should('be.visible');
         cy.dataCy('footer-panel-menu')
@@ -3180,27 +3235,16 @@ Cypress.Commands.add(
               });
             });
         });
-        // check that menu contains contact link
+        // check that menu contains internal contact page link
         cy.dataCy('footer-panel-menu-dialog').within(() => {
           cy.get('.q-item')
             .contains('.q-item', i18n.global.t('drawerMenu.contact'))
             .should('be.visible')
-            .and('have.attr', 'href', urlContact)
-            .should('have.attr', 'target', '_blank')
+            .and('not.have.attr', 'target');
+          cy.get('.q-item')
+            .contains('.q-item', i18n.global.t('drawerMenu.contact'))
             .invoke('attr', 'href')
-            .then((href) => {
-              cy.request({
-                url: href,
-                failOnStatusCode: failOnStatusCode,
-                headers: { ...userAgentHeader },
-              }).then((resp) => {
-                if (resp.status === httpTooManyRequestsStatus) {
-                  cy.log(httpTooManyRequestsStatusMessage);
-                  return;
-                }
-                expect(resp.status).to.eq(httpSuccessfullStatus);
-              });
-            });
+            .should('contain', routesConf['contact']['children']['fullPath']);
         });
         if (isUserOrganizationAdmin) {
           // user is coordinator - menu should contain coordinator item

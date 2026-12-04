@@ -5,6 +5,10 @@ import { PhaseType } from '../components/types/Challenge';
 
 // composables
 import { useApiGetCampaign } from '../composables/useApiGetCampaign';
+import { useApiGetCampaignType } from '../composables/useApiGetCampaignType';
+
+// config
+import { i18n } from '../boot/i18n';
 
 // utils
 import { timestampToDatetimeString } from '@/utils';
@@ -18,8 +22,15 @@ import {
 } from '../components/enums/Challenge';
 
 // types
+import type { Composer } from 'vue-i18n';
 import type { Logger } from '../components/types/Logger';
-import type { Phase, PriceLevel } from '../components/types/Challenge';
+import type {
+  CampaignType,
+  Phase,
+  PriceLevel,
+} from '../components/types/Challenge';
+
+const globalI18n = i18n.global as unknown as Composer;
 
 export const useChallengeStore = defineStore('challenge', {
   state: () => ({
@@ -41,6 +52,11 @@ export const useChallengeStore = defineStore('challenge', {
     description: '',
     campaignId: null as number | null,
     benefitialAdmissionFeeCompany: null as number | null,
+    campaignTypeApiUrl: '',
+    thisCampaignLoadedLocale: '',
+    campaignType: null as CampaignType | null,
+    campaignTypeLoadedLocale: '',
+    isLoadingCampaignType: false,
   }),
 
   getters: {
@@ -104,6 +120,15 @@ export const useChallengeStore = defineStore('challenge', {
     getBenefitialAdmissionFeeCompany(): number | null {
       return this.benefitialAdmissionFeeCompany;
     },
+    getCampaignTypeApiUrl(): string {
+      return this.campaignTypeApiUrl;
+    },
+    getCampaignType(): CampaignType | null {
+      return this.campaignType;
+    },
+    getIsLoadingCampaignType(): boolean {
+      return this.isLoadingCampaignType;
+    },
   },
 
   actions: {
@@ -130,7 +155,54 @@ export const useChallengeStore = defineStore('challenge', {
     ): void {
       this.benefitialAdmissionFeeCompany = benefitialAdmissionFeeCompany;
     },
+    setCampaignTypeApiUrl(campaignTypeApiUrl: string): void {
+      if (campaignTypeApiUrl !== this.campaignTypeApiUrl) {
+        this.campaignType = null;
+      }
+      this.campaignTypeApiUrl = campaignTypeApiUrl;
+    },
+    setCampaignType(campaignType: CampaignType | null): void {
+      this.campaignType = campaignType;
+    },
+    /**
+     * Load campaign type with contacts, FAQ URLs and billing details.
+     * Values are localized on the backend. When language is changed, campaign
+     * is loaded first. Then campaign type is loaded from the right URL.
+     */
+    async loadCampaignType(): Promise<void> {
+      const locale = globalI18n.locale.value;
+      if (this.campaignType && this.campaignTypeLoadedLocale === locale) {
+        this.$log?.debug(
+          `Campaign type details are already loaded for locale <${locale}>,` +
+            ' skip API request.',
+        );
+        return;
+      }
+      if (this.thisCampaignLoadedLocale !== locale) {
+        this.$log?.info(
+          `This campaign was loaded for locale <${this.thisCampaignLoadedLocale}>,` +
+            ` reload it to get campaign type API URL for locale <${locale}>.`,
+        );
+        await this.loadPhaseSet();
+      }
+      if (!this.campaignTypeApiUrl) {
+        this.$log?.info(
+          'Campaign type API URL is not set (not in this campaign response),' +
+            ' cannot load campaign type details.',
+        );
+        return;
+      }
+      const { campaignType, loadCampaignType } = useApiGetCampaignType(
+        this.$log,
+      );
+      this.isLoadingCampaignType = true;
+      await loadCampaignType(this.campaignTypeApiUrl);
+      this.isLoadingCampaignType = false;
+      this.setCampaignType(campaignType.value);
+      this.campaignTypeLoadedLocale = locale;
+    },
     async loadPhaseSet(): Promise<void> {
+      const locale = globalI18n.locale.value;
       const { campaigns, loadCampaign } = useApiGetCampaign(this.$log);
       await loadCampaign();
       if (campaigns.value.length && campaigns.value[0]?.phase_set) {
@@ -216,6 +288,19 @@ export const useChallengeStore = defineStore('challenge', {
           'No this campaign benefitial admission fee company found.',
         );
       }
+
+      if (campaigns.value.length && campaigns.value[0]?.campaign_type) {
+        this.$log?.debug(
+          `Set store campaign type API URL <${campaigns.value[0].campaign_type}>.`,
+        );
+        this.setCampaignTypeApiUrl(campaigns.value[0].campaign_type);
+        this.thisCampaignLoadedLocale = locale;
+      } else {
+        this.$log?.info(
+          'This campaign response has no campaign type API URL,' +
+            ' campaign type details will not be available.',
+        );
+      }
     },
     /**
      * Checks if challenge is in a given phase
@@ -285,10 +370,19 @@ export const useChallengeStore = defineStore('challenge', {
       this.description = '';
       this.campaignId = null;
       this.benefitialAdmissionFeeCompany = null;
+      this.campaignTypeApiUrl = '';
+      this.thisCampaignLoadedLocale = '';
+      this.campaignType = null;
+      this.campaignTypeLoadedLocale = '';
     },
   },
 
   persist: {
-    omit: ['isChallengeActive'],
+    omit: [
+      'isChallengeActive',
+      'campaignType',
+      'campaignTypeLoadedLocale',
+      'isLoadingCampaignType',
+    ],
   },
 });
