@@ -2955,11 +2955,11 @@ eslint-config-prettier@^10.0.1:
   integrity sha512-82GZUjRS0p/jganf6q1rEO25VSoHH0hKPCTrgillPjdI/3bgBhAE1QzHrHTizjpRvy6pGAvKjDJtk2pF9NDq8w==
 
 eslint-plugin-cypress@^7.0.2:
-  version "7.2.0"
-  resolved "https://registry.yarnpkg.com/eslint-plugin-cypress/-/eslint-plugin-cypress-7.2.0.tgz#407b9c7f765960ed2328556b965a0edee55350a1"
-  integrity sha512-R3PMPaQyVvscLo9ZgDNl4S2FSdqroBv3kagMZK/iS7uoji0hzku6TpUmhGL3POSU/Phn+gbMA6Dk2agvTBY+lA==
+  version "7.2.1"
+  resolved "https://registry.yarnpkg.com/eslint-plugin-cypress/-/eslint-plugin-cypress-7.2.1.tgz#ed82b006362e50593e353ea7d8059279cef13bcc"
+  integrity sha512-gWTiviFV3BwiOcePshcf925IZoH1WlSL/4tHFdPhmt7TjSMpDlQO61WKUaXDYSd5oJz0Src8quAQGl97VFAmhA==
   dependencies:
-    globals "^17.14.0"
+    globals "^17.15.0"
 
 eslint-plugin-prettier@^5.2.2:
   version "5.5.6"
@@ -3579,7 +3579,7 @@ global-dirs@^3.0.0:
   dependencies:
     ini "2.0.0"
 
-globals@^17.0.0, globals@^17.14.0:
+globals@^17.0.0, globals@^17.15.0:
   version "17.15.0"
   resolved "https://registry.yarnpkg.com/globals/-/globals-17.15.0.tgz#7d310b41777bcaa28fd4dfe893d6cf0c9250ca49"
   integrity sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==
