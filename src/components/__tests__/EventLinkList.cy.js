@@ -50,7 +50,7 @@ describe('<EventLinkList>', () => {
         .and('have.color', primary);
       cy.dataCy('event-link-list').should(
         'have.text',
-        `${i18n.global.t('routes.labelEvents')} ${titleWorkshop}`,
+        `${i18n.global.t('routes.labelEvents')}\u00a0${titleWorkshop}`,
       );
     });
   });
@@ -72,7 +72,7 @@ describe('<EventLinkList>', () => {
       cy.dataCy('event-link').should('have.length', 3);
       cy.dataCy('event-link-list').should(
         'have.text',
-        `${i18n.global.t('routes.labelEvents')} ${titleWorkshop}, ${titleBreakfastText}, ${titleRide}`,
+        `${i18n.global.t('routes.labelEvents')}\u00a0${titleWorkshop}, ${titleBreakfastText}, ${titleRide}`,
       );
     });
 
