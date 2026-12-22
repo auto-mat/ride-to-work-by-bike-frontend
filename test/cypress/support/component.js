@@ -18,6 +18,11 @@ import { addMatchImageSnapshotCommand } from 'cypress-image-snapshot/command';
 import installLogsCollector from 'cypress-terminal-report/src/installLogsCollector';
 
 addMatchImageSnapshotCommand();
+// restore clock because logs collector relies on it
+afterEach(() => {
+  // calling cy.clock returns the active instance, which we can restore
+  cy.clock({ log: false }).then((clock) => clock.restore({ log: false }));
+});
 installLogsCollector();
 
 // Quasar styles
