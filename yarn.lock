@@ -462,35 +462,35 @@
   resolved "https://registry.yarnpkg.com/@iarna/toml/-/toml-2.2.5.tgz#b32366c89b43c6f8cefbdefac778b9c828e3ba8c"
   integrity sha512-trnsAYxU3xnS1gPHPyU961coFyLkh4gAD/0zQ5mymY4yOZ+CYvsPqUbOFSw0aDM4y0tV7tiFxL/1XfXPNC6IPg==
 
-"@intlify/core-base@11.4.25":
-  version "11.4.25"
-  resolved "https://registry.yarnpkg.com/@intlify/core-base/-/core-base-11.4.25.tgz#5bd20a5b5580580b38ef9f559161807e6038e2dc"
-  integrity sha512-sGAkDj2IT/2uqvPHkaVsjAHZhR9OeXt76PMndBXXfcNALO8YsOe96rou0VxQq4kYJKjBwVnnjwufldZOCYbXLQ==
+"@intlify/core-base@11.6.0":
+  version "11.6.0"
+  resolved "https://registry.yarnpkg.com/@intlify/core-base/-/core-base-11.6.0.tgz#72481c62e7bfc792d2ae2bd6a92a6473fd78dd5d"
+  integrity sha512-5v+i88tHejLpY1ERiuqZbWzh/qbOB0KsswoynRJ/TXsWOyiWTB5UM9iis3FKcAX5LEMz+BVSeRTDhl122Sm+6g==
   dependencies:
-    "@intlify/devtools-types" "11.4.25"
-    "@intlify/message-compiler" "11.4.25"
-    "@intlify/shared" "11.4.25"
+    "@intlify/devtools-types" "11.6.0"
+    "@intlify/message-compiler" "11.6.0"
+    "@intlify/shared" "11.6.0"
 
-"@intlify/devtools-types@11.4.25":
-  version "11.4.25"
-  resolved "https://registry.yarnpkg.com/@intlify/devtools-types/-/devtools-types-11.4.25.tgz#f781267192b9a5b0c0565b58dd3da2ced44a3354"
-  integrity sha512-9jkIHw261L3v9GpqS/AcouzYQ8tSw1Njch6fitwwA5qcllIjGxuG169YRfd3qYVXxAFQf4QNw62vgnOymurO8A==
+"@intlify/devtools-types@11.6.0":
+  version "11.6.0"
+  resolved "https://registry.yarnpkg.com/@intlify/devtools-types/-/devtools-types-11.6.0.tgz#d973796449064b1f1e3f988ee517f4207eb77e16"
+  integrity sha512-LAAiDxPEXJaC96JYJ4Ig3zNijMjwdp0crPnoV57FybjYSzUSemgaueSw4B1IvwMKy+v6Tuuc24fFtkOYFE82IQ==
   dependencies:
-    "@intlify/core-base" "11.4.25"
-    "@intlify/shared" "11.4.25"
+    "@intlify/core-base" "11.6.0"
+    "@intlify/shared" "11.6.0"
 
-"@intlify/message-compiler@11.4.25":
-  version "11.4.25"
-  resolved "https://registry.yarnpkg.com/@intlify/message-compiler/-/message-compiler-11.4.25.tgz#481e382f3cfc491fca3e560b1eeb1ff220a908cc"
-  integrity sha512-VKvQSW5AcdoeUy7hJGSmtWqU5gtSX8JdRjeNvWhUVWmIXKWrBcQYKyffmtZAqdWBtLR4xXNS8ZXkUqlN3XtCUw==
+"@intlify/message-compiler@11.6.0":
+  version "11.6.0"
+  resolved "https://registry.yarnpkg.com/@intlify/message-compiler/-/message-compiler-11.6.0.tgz#d861ad236528cb45f2ea39b43f28715bdf2974ee"
+  integrity sha512-5NEVUXqEmCDhg/uqp07V8POOon/98gXOYpMp4cP5yGsEufcBRRDVvosh+3wPj5vc2a0FnB8KYL7WxvdROW8hrg==
   dependencies:
-    "@intlify/shared" "11.4.25"
+    "@intlify/shared" "11.6.0"
     source-map-js "^1.2.2"
 
-"@intlify/shared@11.4.25":
-  version "11.4.25"
-  resolved "https://registry.yarnpkg.com/@intlify/shared/-/shared-11.4.25.tgz#fe065c446a12779bbc939b867d056fa6195af650"
-  integrity sha512-Q60EqIc54FZHxMNgsud9FwQywPwhCzcB02OTfD8s4popoZn6AV24sV8MQkDzBb0Ll27v3YBp4KGwbbjnEsFEag==
+"@intlify/shared@11.6.0":
+  version "11.6.0"
+  resolved "https://registry.yarnpkg.com/@intlify/shared/-/shared-11.6.0.tgz#9f94ea14c8892966f7958cea9829af2e3fe4d445"
+  integrity sha512-Qy11Iz3r+Ku0KmbdXUz+yRLvcoZL36mRQpMCkZRhPFSkwW8Q/wtpuHlm8Y9PpAEoYLGqLEEUDvAQG5Rn1APcZw==
 
 "@isaacs/cliui@^8.0.2":
   version "8.0.2"
@@ -6423,13 +6423,13 @@ vue-facebook-login-component-next@^1.0.4:
   integrity sha512-yKVcBxpQ57pt8Vh/1asuJxzZ3Dx0yy2fWXZy/fTWkoJMBFI6sG4yhdfK5pSxFGExDoyOoiTsD4EKv3GG5XEcvw==
 
 vue-i18n@^11.0.0:
-  version "11.4.25"
-  resolved "https://registry.yarnpkg.com/vue-i18n/-/vue-i18n-11.4.25.tgz#e635907c304f588870a6b2166b81604dab668459"
-  integrity sha512-JLMXulnebYWaMKxaxZTf50a5x3EQStylAqU8nw3jA3s/x3AcNJwlbyTESN+QbbxbhkXBwMc8xYOZvRoIYhs90w==
+  version "11.6.0"
+  resolved "https://registry.yarnpkg.com/vue-i18n/-/vue-i18n-11.6.0.tgz#d7e6a30f7e8f7140b8eeae5fa81b03be7e940341"
+  integrity sha512-iTzg0Wzy1GNCY4uW0IgmsKGx/qzsHrFbQalo2pLGZ9b8IQLftIhiOJRfEP5Q3jSsmvwfNKoB7VHlQMZnkP6ZXg==
   dependencies:
-    "@intlify/core-base" "11.4.25"
-    "@intlify/devtools-types" "11.4.25"
-    "@intlify/shared" "11.4.25"
+    "@intlify/core-base" "11.6.0"
+    "@intlify/devtools-types" "11.6.0"
+    "@intlify/shared" "11.6.0"
     "@vue/devtools-api" "^6.5.0"
 
 vue-responsive-video-background-player@^2.4.1:
