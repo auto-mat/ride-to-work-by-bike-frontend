@@ -102,8 +102,10 @@ function coreTests() {
 
   it('renders correct content for each team member item', () => {
     cy.fixture('apiGetMyTeamResponseApproved.json').then((responseMyTeam) => {
+      cy.dataCy('team-members')
+        .contains(i18n.global.t('teamMembersList.showHideMembers'))
+        .click();
       cy.dataCy('team-member-item').each((item, index) => {
-        cy.dataCy('team-members-list').click();
         // name
         cy.wrap(item).should(
           'contain',
